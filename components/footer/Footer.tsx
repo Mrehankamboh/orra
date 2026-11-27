@@ -10,8 +10,7 @@ const icons = {
 
 export function Footer() {
   return (
-    <footer className="bg-[#020504] px-4 py-10 sm:px-5 md:py-14">
-      <div className="relative w-full overflow-hidden rounded-[28px] border border-[#00f5a0]/25 bg-[#07110e] shadow-[0_0_80px_rgba(0,245,160,0.08)]">
+    <footer className="relative overflow-hidden bg-[#07110e]">
         <img
           src="/footer-art.jpg"
           alt=""
@@ -19,9 +18,9 @@ export function Footer() {
         />
         <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,#07110e_0%,#07110e_38%,rgba(7,17,14,0.92)_62%,rgba(7,17,14,0.55)_100%)]" />
 
-        <div className="relative grid gap-10 px-6 py-8 sm:px-8 sm:py-10 md:grid-cols-12 md:gap-8 md:px-10 md:py-12">
+        <div className="relative grid gap-12 px-6 py-16 sm:px-10 sm:py-20 md:grid-cols-12 md:gap-10 md:px-14 md:py-28">
           <div className="md:col-span-4 md:pr-6">
-            <h2 className="text-[clamp(2rem,3.5vw,2.85rem)] font-semibold leading-[1.05] tracking-[-0.045em]">
+            <h2 className="text-[clamp(2.6rem,4.4vw,3.8rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
               Let&apos;s create
               <br />
               something <span className="text-accent">amazing.</span>
@@ -85,11 +84,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="relative flex items-center justify-between gap-4 border-t border-white/10 px-6 py-4 sm:px-8 md:px-10">
+        <div className="relative flex items-center justify-between gap-4 border-t border-white/10 px-6 py-6 sm:px-10 md:px-14">
           <p className="text-[12px] text-white/40">© 2026 {studio.name}. All rights reserved.</p>
           <BackToTop />
         </div>
-      </div>
     </footer>
   );
 }
