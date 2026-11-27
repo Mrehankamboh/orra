@@ -116,7 +116,7 @@ export function Hero() {
             <span className="inline-block h-px w-5 bg-accent" aria-hidden="true" />
             Works
           </p>
-          <h1 className="text-[clamp(1.55rem,3.6vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.03em] text-white">
+          <h1 className="text-[clamp(1.55rem,3.6vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.03em] text-white">
             For crafting bold
             <br />
             digital realities,
@@ -128,13 +128,13 @@ export function Hero() {
           <div className="pointer-events-auto mt-6 flex flex-wrap gap-3">
             <a
               href="#work"
-              className="inline-flex h-11 items-center border border-accent px-5 text-[12px] uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806]"
+              className="inline-flex h-11 items-center rounded-full border border-accent px-5 text-[12px] uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806]"
             >
               View work
             </a>
             <a
               href="#contact"
-              className="inline-flex h-11 items-center border border-white/30 px-5 text-[12px] uppercase tracking-[0.18em] text-white/85 transition-colors duration-300 hover:border-white hover:text-white"
+              className="inline-flex h-11 items-center rounded-full border border-white/30 px-5 text-[12px] uppercase tracking-[0.18em] text-white/85 transition-colors duration-300 hover:border-white hover:text-white"
             >
               Start a project
             </a>

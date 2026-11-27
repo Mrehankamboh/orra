@@ -10,8 +10,8 @@ const icons = {
 
 export function Footer() {
   return (
-    <footer className="bg-[#020504] px-4 py-10 sm:px-6 md:px-10 md:py-14 lg:px-14">
-      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[28px] border border-[#00f5a0]/25 bg-[#07110e] shadow-[0_0_80px_rgba(0,245,160,0.08)]">
+    <footer className="bg-[#020504] px-4 py-10 sm:px-5 md:py-14">
+      <div className="relative w-full overflow-hidden rounded-[28px] border border-[#00f5a0]/25 bg-[#07110e] shadow-[0_0_80px_rgba(0,245,160,0.08)]">
         <img
           src="/footer-art.jpg"
           alt=""
