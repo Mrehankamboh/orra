@@ -28,7 +28,22 @@ body {
   background: #020504;
   color: #f5f7f5;
   font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.011em;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-serif {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
 }
 
 ::selection {
