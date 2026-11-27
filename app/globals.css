@@ -41,6 +41,14 @@ body {
   outline-offset: 4px;
 }
 
+#footer-email:focus,
+#footer-email:focus-visible {
+  outline: none;
+  outline-offset: 0;
+  border-color: #00f5a0;
+  box-shadow: 0 0 0 1px #00f5a0;
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
