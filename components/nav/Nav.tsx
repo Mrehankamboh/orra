@@ -11,29 +11,21 @@ export function Nav() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const [open, setOpen] = useState(false);
-  const [raised, setRaised] = useState(!onHome);
   const reduce = useReducedMotion();
   const menuButton = useRef<HTMLButtonElement>(null);
   const panelId = useId();
   const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
-    const onScroll = () =>
-      setRaised(!onHome || window.scrollY > window.innerHeight * 0.85);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
     const onOpen = () => setOpen(true);
     window.addEventListener("orra:open-menu", onOpen);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("orra:open-menu", onOpen);
-    };
-  }, [onHome]);
+    return () => window.removeEventListener("orra:open-menu", onOpen);
+  }, []);
 
   return (
     <>
-      {/* Same chrome as hero top nav — only after leaving hero */}
-      {raised ? (
+      {/* Home keeps the hero bar. Other pages use this bar. */}
+      {onHome ? null : (
         <header
           inert={open ? true : undefined}
           className="fixed inset-x-0 top-0 z-40 bg-[#020806]/85 backdrop-blur-md"
@@ -98,7 +90,7 @@ export function Nav() {
             </div>
           </div>
         </header>
-      ) : null}
+      )}
 
       <AnimatePresence>
         {open ? (

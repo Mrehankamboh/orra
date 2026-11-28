@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { heroNav } from "@/lib/hero-nav";
 
@@ -9,6 +10,14 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export function Hero() {
   const reduce = useReducedMotion();
   const anim = !reduce;
+  const [stuck, setStuck] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setStuck(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <section
@@ -31,7 +40,9 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10 lg:py-6">
+      <header
+        className={`fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-4 px-5 py-5 transition-colors duration-300 sm:px-8 lg:px-10 lg:py-6 ${stuck ? "bg-[#020504]/85 backdrop-blur-md" : ""}`}
+      >
         <a href="#top" className="flex items-center gap-3 sm:gap-4">
           <span className="text-[26px] font-semibold tracking-[-0.06em] sm:text-[30px]">
             <span className="text-accent">/</span>
