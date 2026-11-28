@@ -1,4 +1,5 @@
 import { Logo } from "@/components/brand/Logo";
+import { HoverButton } from "@/components/ui/HoverButton";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Newsletter } from "@/components/footer/Newsletter";
 import { nav, socials, studio } from "@/lib/site";
@@ -29,13 +30,9 @@ export function Footer() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/55">
               Have a project in mind? Share the outline, and we will shape the work with you.
             </p>
-            <a
-              href={studio.mailto}
-              className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-accent/80 px-5 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#04110c]"
-            >
+            <HoverButton href={studio.mailto} dir="d" className="mt-6 h-11 px-5 text-[13px]">
               Get in touch
-              <Arrow />
-            </a>
+            </HoverButton>
           </div>
 
           <div className="md:col-span-3 md:border-l md:border-white/10 md:pl-8">
@@ -90,14 +87,6 @@ export function Footer() {
           <BackToTop />
         </div>
     </footer>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M3 7h8M8 3.5L11.5 7 8 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
   );
 }
 

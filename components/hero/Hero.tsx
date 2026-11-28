@@ -3,6 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Logo } from "@/components/brand/Logo";
+import { HoverButton } from "@/components/ui/HoverButton";
 import { heroNav } from "@/lib/hero-nav";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -109,13 +110,11 @@ export function Hero() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a
-            href="#contact"
-            className="hidden h-10 items-center gap-2 rounded-full border border-accent/80 px-4 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806] sm:inline-flex"
-          >
-            Let&apos;s Talk
-            <span aria-hidden="true">→</span>
-          </a>
+          <span className="hidden sm:inline-flex">
+            <HoverButton href="#contact" className="h-10 px-4 text-[13px]">
+              Let&apos;s Talk
+            </HoverButton>
+          </span>
           <button
             type="button"
             className="relative flex h-10 w-10 items-center justify-center md:hidden"
@@ -135,8 +134,7 @@ export function Hero() {
         <div className="max-w-[820px] sm:ml-6 md:ml-10 lg:ml-14">
           <Reveal play={play} delay={0.35} className="mb-5">
             <span className="flex items-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-black/30 py-1.5 pl-2 pr-3.5 text-[10px] uppercase tracking-[0.22em] text-white/85">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(0,245,160,0.9)]" />
+              <span className="inline-flex items-center rounded-full border border-accent/45 bg-black/30 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] text-white/85">
                 Next-gen digital studio
               </span>
               <span className="ml-3 hidden items-center sm:inline-flex" aria-hidden="true">
@@ -186,13 +184,9 @@ export function Hero() {
 
           <Reveal play={play} delay={0.94} as="div" className="mt-7">
           <span className="flex flex-wrap items-center gap-5">
-            <a
-              href="#work"
-              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-accent px-6 text-[15px] font-medium text-[#04140e] transition-colors duration-300 hover:bg-white"
-            >
-              <span className="h-2 w-2 rounded-full bg-[#04140e]" aria-hidden="true" />
+            <HoverButton href="#work" variant="solid" className="h-12 px-6 text-[15px] font-medium">
               Explore Our Work
-            </a>
+            </HoverButton>
             <a
               href="#about"
               className="inline-flex items-center gap-2 text-[15px] text-white/85 transition-colors duration-300 hover:text-white"

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { HoverButton } from "@/components/ui/HoverButton";
 import { ease } from "@/lib/motion";
 import { heroNav } from "@/lib/hero-nav";
 import { studio } from "@/lib/site";
@@ -52,13 +53,11 @@ export function Nav() {
             </nav>
 
             <div className="flex items-center gap-3">
-              <a
-                href="/#contact"
-                className="hidden h-10 items-center gap-2 rounded-full border border-accent/80 px-4 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806] sm:inline-flex"
-              >
-                Let&apos;s Talk
-                <span aria-hidden="true">→</span>
-              </a>
+              <span className="hidden sm:inline-flex">
+                <HoverButton href="/#contact" className="h-10 px-4 text-[13px]">
+                  Let&apos;s Talk
+                </HoverButton>
+              </span>
               <button
                 ref={menuButton}
                 type="button"

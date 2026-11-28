@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { HoverButton } from "@/components/ui/HoverButton";
 import { showcaseProjects } from "@/lib/projects";
 
 const stats = [
@@ -52,13 +53,13 @@ export function SelectedWork() {
               A showcase of our latest projects, crafted with passion and precision.
             </p>
           </div>
-          <Link
+          <HoverButton
             href={`/work/${showcaseProjects[0].slug}`}
-            className="inline-flex h-11 items-center gap-2 self-start rounded-full border border-accent/70 px-5 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806] lg:self-center"
+            dir="d"
+            className="h-11 self-start px-5 text-[13px] lg:self-center"
           >
             View All Projects
-            <Arrow />
-          </Link>
+          </HoverButton>
         </header>
 
         <article className="relative mt-8 overflow-hidden rounded-[28px] border border-white/10 bg-[#07110e] shadow-[0_0_80px_rgba(0,245,160,0.06)]">
@@ -164,13 +165,9 @@ export function SelectedWork() {
               </li>
             ))}
           </ul>
-          <Link
-            href="/#contact"
-            className="inline-flex h-11 items-center gap-2 self-start rounded-full border border-accent/70 px-5 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806]"
-          >
+          <HoverButton href="/#contact" className="h-11 self-start px-5 text-[13px]">
             Let&apos;s Work Together
-            <Arrow />
-          </Link>
+          </HoverButton>
         </div>
       </div>
     </section>

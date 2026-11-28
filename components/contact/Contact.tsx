@@ -1,3 +1,4 @@
+import { HoverButton } from "@/components/ui/HoverButton";
 import { LineReveal } from "@/components/motion/LineReveal";
 import { Reveal } from "@/components/motion/Reveal";
 import { socials, studio } from "@/lib/site";
@@ -44,13 +45,9 @@ export function Contact() {
               <p className="max-w-sm text-base leading-relaxed text-white/60 md:text-lg">
                 Share the outline, the constraint, or the feeling you want the work to leave behind.
               </p>
-              <a
-                href={studio.mailto}
-                className="mt-8 inline-flex h-12 w-fit items-center gap-2 rounded-full border border-accent/70 px-6 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806]"
-              >
+              <HoverButton href={studio.mailto} dir="d" className="mt-8 h-12 w-fit px-6 text-[13px]">
                 Start a conversation
-                <Arrow />
-              </a>
+              </HoverButton>
               <ul className="mt-10 border-t border-white/10">
                 {socials.map((item) => (
                   <li key={item.label} className="border-b border-white/10">
@@ -76,13 +73,5 @@ export function Contact() {
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M3 11L11 3M11 3H5M11 3V9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-    </svg>
   );
 }

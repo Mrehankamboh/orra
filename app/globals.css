@@ -195,6 +195,132 @@ h3,
   animation: hero-glow-c 18s ease-in-out infinite alternate;
 }
 
+.orra-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  overflow: hidden;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.orra-btn-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.orra-btn.is-solid {
+  border: 0;
+  background: #00f5a0;
+  color: #04140e;
+}
+
+.orra-btn.is-solid .orra-btn-fill {
+  background: #fff;
+}
+
+.orra-btn.is-ghost {
+  border: 1px solid rgb(0 245 160 / 0.75);
+  background: transparent;
+  color: #fff;
+  transition: color 0.35s ease, border-color 0.35s ease;
+}
+
+.orra-btn.is-ghost .orra-btn-fill {
+  background: #00f5a0;
+}
+
+.orra-btn:hover .orra-btn-fill,
+.orra-btn:focus-visible .orra-btn-fill {
+  transform: translateY(0);
+}
+
+.orra-btn.is-ghost:hover,
+.orra-btn.is-ghost:focus-visible {
+  color: #04140e;
+  border-color: transparent;
+}
+
+.orra-btn-lbl {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 1.15em;
+  overflow: hidden;
+}
+
+.orra-btn-lbl > span {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15em;
+  flex-shrink: 0;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.orra-btn:hover .orra-btn-lbl > span,
+.orra-btn:focus-visible .orra-btn-lbl > span {
+  transform: translateY(-100%);
+}
+
+.orra-btn-ico {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  overflow: hidden;
+}
+
+.orra-btn-ico .a1,
+.orra-btn-ico .a2 {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.55s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.orra-btn-ico svg {
+  width: 14px;
+  height: 14px;
+}
+
+.orra-btn.dir-y .a2 {
+  transform: translateY(-120%);
+}
+
+.orra-btn.dir-y:hover .a1,
+.orra-btn.dir-y:focus-visible .a1 {
+  transform: translateY(120%);
+}
+
+.orra-btn.dir-y:hover .a2,
+.orra-btn.dir-y:focus-visible .a2 {
+  transform: none;
+}
+
+.orra-btn.dir-d .a2 {
+  transform: translate(-120%, 120%);
+}
+
+.orra-btn.dir-d:hover .a1,
+.orra-btn.dir-d:focus-visible .a1 {
+  transform: translate(120%, -120%);
+}
+
+.orra-btn.dir-d:hover .a2,
+.orra-btn.dir-d:focus-visible .a2 {
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
