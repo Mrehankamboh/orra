@@ -1,18 +1,22 @@
 "use client";
 
 import { Logo } from "@/components/brand/Logo";
+import { ScrollTrigger } from "@/lib/gsap";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 const ease = [0.76, 0, 0.24, 1] as const;
 
+/** Full-screen cover. Text waits for `orra:refresh-done`, then rises. */
 export function PageRefresh() {
   const reduce = useReducedMotion();
   const [show, setShow] = useState(true);
   const armed = useRef(false);
   if (!armed.current && typeof document !== "undefined") {
     armed.current = true;
-    document.documentElement.dataset.refresh = "1";
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.dataset.refresh = "1";
+    }
   }
   const barRef = useRef<HTMLSpanElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
@@ -22,6 +26,7 @@ export function PageRefresh() {
     const root = document.documentElement;
     if (reduce) {
       delete root.dataset.refresh;
+      root.style.overflow = "";
       window.dispatchEvent(new Event("orra:refresh-done"));
       setShow(false);
       return;
@@ -32,17 +37,22 @@ export function PageRefresh() {
     let frame = 0;
     let hideTimer = 0;
     let unlockTimer = 0;
+    let done = false;
     const start = performance.now();
     const duration = 1100;
     const exitMs = 850;
 
     const finish = () => {
+      if (done) return;
+      done = true;
       delete root.dataset.refresh;
       window.dispatchEvent(new Event("orra:refresh-done"));
+      setShow(false);
     };
 
     const unlock = () => {
       root.style.overflow = "";
+      ScrollTrigger.refresh();
     };
 
     const tick = (now: number) => {
@@ -53,15 +63,10 @@ export function PageRefresh() {
         countRef.current.textContent = String(Math.round(eased * 100)).padStart(3, "0");
       }
       if (t < 1) frame = requestAnimationFrame(tick);
-      else {
-        hideTimer = window.setTimeout(() => {
-          finish();
-          setShow(false);
-        }, 140);
-      }
     };
 
     frame = requestAnimationFrame(tick);
+    hideTimer = window.setTimeout(finish, duration + 140);
     unlockTimer = window.setTimeout(unlock, duration + 140 + exitMs);
 
     return () => {

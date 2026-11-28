@@ -31,7 +31,7 @@ export function Reveal({
   );
 
   return (
-    <div ref={ref} className={className}>
+    <div ref={ref} data-risen className={className}>
       {children}
     </div>
   );

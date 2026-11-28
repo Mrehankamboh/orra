@@ -22,7 +22,7 @@ export function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
-    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 1400);
+    const refresh = window.setTimeout(() => ScrollTrigger.refresh(), 500);
 
     return () => {
       window.clearTimeout(refresh);

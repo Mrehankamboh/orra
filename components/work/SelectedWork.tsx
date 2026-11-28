@@ -157,7 +157,7 @@ export function SelectedWork() {
             {stats.map((item) => (
               <li key={item.label} className="flex items-center gap-3 sm:border-r sm:border-white/10 sm:pr-6 sm:last:border-0">
                 <StatIcon name={item.icon} />
-                <span>
+                <span data-copy>
                   <span className="block text-xl font-semibold text-accent">{item.value}</span>
                   <span className="block text-[12px] text-white/50">{item.label}</span>
                 </span>

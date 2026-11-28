@@ -28,7 +28,7 @@ export function LineReveal({ lines, className, italicIndex }: LineRevealProps) {
   );
 
   return (
-    <h2 ref={ref} className={className}>
+    <h2 ref={ref} data-risen className={className}>
       {lines.map((line, index) => (
         <span key={line} className="-mb-[0.06em] block overflow-hidden pb-[0.18em]">
           <span
