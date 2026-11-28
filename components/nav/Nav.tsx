@@ -38,53 +38,42 @@ export function Nav() {
           inert={open ? true : undefined}
           className="fixed inset-x-0 top-0 z-40 bg-[#020806]/85 backdrop-blur-md"
         >
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center px-5 py-5 sm:px-8 md:px-10 md:py-7">
-            <a
-              href="/"
-              className="col-start-1 flex items-center gap-3 justify-self-start sm:gap-4"
-            >
-              <span className="text-[22px] font-medium tracking-[-0.05em] sm:text-[26px] md:text-[28px]">
+          <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10 lg:py-6">
+            <a href="/" className="flex items-center gap-3 sm:gap-4">
+              <span className="text-[26px] font-semibold tracking-[-0.06em] sm:text-[30px]">
                 <span className="text-accent">/</span>
                 <span className="text-white">nk</span>
               </span>
-              <span className="hidden text-[9px] uppercase tracking-[0.36em] text-white/55 sm:inline">
-                Creativity powerhouse
+              <span className="hidden h-4 w-px bg-white/25 sm:block" aria-hidden="true" />
+              <span className="hidden text-[10px] uppercase tracking-[0.32em] text-white/70 sm:inline">
+                Creative studio
               </span>
+              <span className="hidden h-4 w-px bg-white/25 md:block" aria-hidden="true" />
             </a>
 
-            <nav aria-label="Primary" className="col-start-2 hidden md:block">
-              <ul className="flex items-center gap-7 lg:gap-9">
+            <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
+              <ul className="flex items-center gap-8 xl:gap-10">
                 {heroNav.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
-                      className="text-[13px] tracking-[0.06em] text-white/75 transition-colors duration-300 hover:text-white"
+                      className="text-[14px] text-white/80 transition-colors duration-300 hover:text-white"
                     >
-                      {item.active ? (
-                        <>
-                          <span className="text-accent">/</span>
-                          <span> {item.label}</span>
-                        </>
-                      ) : (
-                        item.label
-                      )}
+                      {item.label}
                     </a>
                   </li>
                 ))}
               </ul>
             </nav>
 
-            <div className="col-start-3 flex items-center justify-self-end gap-3">
-              <button
-                type="button"
-                className="hidden items-center gap-1 text-[11px] tracking-[0.2em] text-white/75 md:inline-flex"
-                aria-label="Language ENG"
+            <div className="flex items-center gap-3">
+              <a
+                href="/#contact"
+                className="hidden h-10 items-center gap-2 rounded-full border border-accent/80 px-4 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806] sm:inline-flex"
               >
-                ENG
-                <span aria-hidden="true" className="text-[9px] opacity-70">
-                  ⌵
-                </span>
-              </button>
+                Let&apos;s Talk
+                <span aria-hidden="true">→</span>
+              </a>
               <button
                 ref={menuButton}
                 type="button"

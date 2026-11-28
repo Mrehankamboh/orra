@@ -5,7 +5,7 @@ import { heroNav } from "@/lib/hero-nav";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Hero plate stays original; rain overlay only scrolls existing green sparks. */
+/** Portal hero matched to the reference frame. Plate has no type baked in. */
 export function Hero() {
   const reduce = useReducedMotion();
   const anim = !reduce;
@@ -13,83 +13,60 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="hero-section relative h-[100svh] w-full overflow-hidden bg-[#020806]"
+      className="hero-section relative h-[100svh] min-h-[700px] w-full overflow-hidden bg-[#020504]"
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/hero-plate.jpg"
+        src="/hero-portal.jpg"
         alt=""
-        width={1280}
-        height={720}
+        width={1920}
+        height={1080}
         decoding="async"
         fetchPriority="high"
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover object-center"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-[68%_center]"
         draggable={false}
       />
-
-      <div className="pointer-events-none absolute inset-0 z-[2]" aria-hidden="true">
-        <div className="hero-bg-glow hero-bg-glow--a" />
-        <div className="hero-bg-glow hero-bg-glow--b" />
-        <div className="hero-bg-glow hero-bg-glow--c" />
-      </div>
-
       <div
-        className="pointer-events-none absolute inset-0 z-[3] mix-blend-soft-light"
-        aria-hidden="true"
-      >
-        <div className="hero-bg-glow hero-bg-glow--a" style={{ opacity: 0.5 }} />
-        <div className="hero-bg-glow hero-bg-glow--c" style={{ opacity: 0.45 }} />
-      </div>
-
-      <div
-        className="pointer-events-none absolute inset-0 z-[4] bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(2,8,6,0.45)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(2,5,4,0.88)_0%,rgba(2,5,4,0.55)_34%,rgba(2,5,4,0.12)_58%,transparent_72%)]"
         aria-hidden="true"
       />
 
-      <header className="absolute inset-x-0 top-0 z-20 grid grid-cols-[1fr_auto_1fr] items-center px-5 py-5 sm:px-8 md:px-10 md:py-7">
-        <a href="#top" className="col-start-1 flex items-center gap-3 justify-self-start sm:gap-4">
-          <span className="text-[22px] font-medium tracking-[-0.05em] sm:text-[26px] md:text-[28px]">
+      <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10 lg:py-6">
+        <a href="#top" className="flex items-center gap-3 sm:gap-4">
+          <span className="text-[26px] font-semibold tracking-[-0.06em] sm:text-[30px]">
             <span className="text-accent">/</span>
             <span className="text-white">nk</span>
           </span>
-          <span className="hidden text-[9px] uppercase tracking-[0.36em] text-white/55 sm:inline">
-            Creativity powerhouse
+          <span className="hidden h-4 w-px bg-white/25 sm:block" aria-hidden="true" />
+          <span className="hidden text-[10px] uppercase tracking-[0.32em] text-white/70 sm:inline">
+            Creative studio
           </span>
+          <span className="hidden h-4 w-px bg-white/25 md:block" aria-hidden="true" />
         </a>
 
-        <nav aria-label="Hero" className="col-start-2 hidden md:block">
-          <ul className="flex items-center gap-7 lg:gap-9">
+        <nav aria-label="Hero" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
+          <ul className="flex items-center gap-8 xl:gap-10">
             {heroNav.map((item) => (
               <li key={item.label}>
                 <a
                   href={item.href}
-                  className="text-[13px] tracking-[0.06em] text-white/75 transition-colors duration-300 hover:text-white"
+                  className="text-[14px] text-white/80 transition-colors duration-300 hover:text-white"
                 >
-                  {item.active ? (
-                    <>
-                      <span className="text-accent">/</span>
-                      <span> {item.label}</span>
-                    </>
-                  ) : (
-                    item.label
-                  )}
+                  {item.label}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="col-start-3 flex items-center justify-self-end gap-3">
-          <button
-            type="button"
-            className="hidden items-center gap-1 text-[11px] tracking-[0.2em] text-white/75 md:inline-flex"
-            aria-label="Language ENG"
+        <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            className="hidden h-10 items-center gap-2 rounded-full border border-accent/80 px-4 text-[13px] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806] sm:inline-flex"
           >
-            ENG
-            <span aria-hidden="true" className="text-[9px] opacity-70">
-              ⌵
-            </span>
-          </button>
+            Let&apos;s Talk
+            <span aria-hidden="true">→</span>
+          </a>
           <button
             type="button"
             className="relative flex h-10 w-10 items-center justify-center md:hidden"
@@ -105,92 +82,72 @@ export function Hero() {
         </div>
       </header>
 
-      <div className="pointer-events-none absolute inset-0 z-20">
+      <div className="relative z-10 flex h-full items-center px-5 pb-10 pt-24 sm:px-8 lg:px-12">
         <motion.div
-          className="absolute left-[5%] top-[28%] max-w-[min(42vw,420px)] sm:left-[6%] sm:top-[30%] md:left-[7%]"
-          initial={anim ? { opacity: 0, y: 18 } : false}
+          className="max-w-[820px] sm:ml-6 md:ml-10 lg:ml-14"
+          initial={anim ? { opacity: 0, y: 16 } : false}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.15, ease }}
+          transition={{ duration: 0.85, delay: 0.1, ease }}
         >
-          <p className="mb-3 flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-white/70">
-            <span className="inline-block h-px w-5 bg-accent" aria-hidden="true" />
-            Works
-          </p>
-          <h1 className="text-[clamp(1.55rem,3.6vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.03em] text-white">
-            For crafting bold
+          <div className="mb-5 flex items-center">
+            <p className="inline-flex items-center gap-2 rounded-full border border-accent/45 bg-black/30 py-1.5 pl-2 pr-3.5 text-[10px] uppercase tracking-[0.22em] text-white/85">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(0,245,160,0.9)]" />
+              Next-gen digital studio
+            </p>
+            <span className="ml-3 hidden items-center sm:inline-flex" aria-hidden="true">
+              <span className="h-px w-12 bg-gradient-to-r from-accent/80 to-transparent" />
+              <span className="h-2 w-2 rounded-full border border-accent/60" />
+            </span>
+          </div>
+
+          <h1 className="text-[clamp(2.75rem,8.4vw,7.6rem)] font-bold leading-[0.88] tracking-[-0.05em] text-white">
+            Turn Ideas
             <br />
-            digital realities,
+            Into <span className="text-accent">Impact.</span>
           </h1>
-          <p className="mt-4 max-w-[28rem] text-[13px] leading-relaxed text-white/65 sm:text-sm">
+
+          <p className="mt-6 max-w-[34rem] text-base leading-snug text-white/80 sm:text-lg">
+            Modern design. Powerful technology. Real results.
+          </p>
+          <p className="mt-3 max-w-[36rem] text-[15px] leading-relaxed text-white/60 sm:text-base">
             A spatial studio for identity, interface, and moving image. We give
             ambitious ideas a precise form — quiet, structural, and built to be felt.
           </p>
-          <div className="pointer-events-auto mt-6 flex flex-wrap gap-3">
+
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.18em] text-white/45">Projects</dt>
+              <dd className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white">50+</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.18em] text-white/45">Clients</dt>
+              <dd className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white">35+</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.18em] text-white/45">Years</dt>
+              <dd className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-white">3+</dd>
+            </div>
+          </dl>
+
+          <div className="mt-7 flex flex-wrap items-center gap-5">
             <a
               href="#work"
-              className="inline-flex h-11 items-center rounded-full border border-accent px-5 text-[12px] uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:bg-accent hover:text-[#020806]"
+              className="inline-flex h-12 items-center gap-2.5 rounded-full bg-accent px-6 text-[15px] font-medium text-[#04140e] transition-colors duration-300 hover:bg-white"
             >
-              View work
+              <span className="h-2 w-2 rounded-full bg-[#04140e]" aria-hidden="true" />
+              Explore Our Work
             </a>
             <a
-              href="#contact"
-              className="inline-flex h-11 items-center rounded-full border border-white/30 px-5 text-[12px] uppercase tracking-[0.18em] text-white/85 transition-colors duration-300 hover:border-white hover:text-white"
+              href="#about"
+              className="inline-flex items-center gap-2 text-[15px] text-white/85 transition-colors duration-300 hover:text-white"
             >
-              Start a project
+              Learn More
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </motion.div>
-
-        <motion.p
-          className="absolute bottom-[26%] right-[6%] max-w-[min(40vw,380px)] text-right text-[clamp(1.55rem,3.6vw,2.75rem)] font-medium leading-[1.15] tracking-[-0.03em] text-white sm:bottom-[24%] md:right-[8%]"
-          initial={anim ? { opacity: 0, y: 18 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.35, ease }}
-        >
-          the world is
-          <br />
-          our canvas
-        </motion.p>
-        <motion.p
-          className="absolute bottom-[14%] right-[6%] max-w-[16rem] text-right text-[13px] leading-relaxed text-white/65 sm:bottom-[13%] sm:text-sm md:right-[8%]"
-          initial={anim ? { opacity: 0, y: 18 } : false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.5, ease }}
-        >
-          Direction, design, and build — one practice, shaped around the work.
-        </motion.p>
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-20 flex items-end justify-between px-5 pb-5 sm:px-8 sm:pb-6 md:px-10 md:pb-8">
-        <a
-          href="#top"
-          className="mb-1 inline-flex h-8 w-8 items-center justify-center"
-          aria-label="Home"
-        >
-          <span
-            className="block h-5 w-7 rounded-[40%] border border-accent/80 shadow-[0_0_12px_rgba(0,245,160,0.55)]"
-            style={{
-              background:
-                "radial-gradient(ellipse at 30% 40%, rgba(0,245,160,0.85), transparent 70%)",
-            }}
-            aria-hidden="true"
-          />
-        </a>
-
-        <a
-          href="#about"
-          className="mb-1 flex flex-col items-center gap-2"
-          aria-label="Scroll to discover"
-        >
-          <span
-            className="text-[9px] uppercase tracking-[0.28em] text-white/55"
-            style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-          >
-            Scroll to discover
-          </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_rgba(0,245,160,0.8)]" />
-        </a>
-      </div>
     </section>
   );
 }
