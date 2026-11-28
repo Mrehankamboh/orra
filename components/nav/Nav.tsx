@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { Logo } from "@/components/brand/Logo";
 import { ease } from "@/lib/motion";
 import { heroNav } from "@/lib/hero-nav";
 import { studio } from "@/lib/site";
@@ -31,16 +32,8 @@ export function Nav() {
           className="fixed inset-x-0 top-0 z-40 bg-[#020806]/85 backdrop-blur-md"
         >
           <div className="flex items-center justify-between gap-4 px-5 py-5 sm:px-8 lg:px-10 lg:py-6">
-            <a href="/" className="flex items-center gap-3 sm:gap-4">
-              <span className="text-[26px] font-semibold tracking-[-0.06em] sm:text-[30px]">
-                <span className="text-accent">/</span>
-                <span className="text-white">nk</span>
-              </span>
-              <span className="hidden h-4 w-px bg-white/25 sm:block" aria-hidden="true" />
-              <span className="hidden text-[10px] uppercase tracking-[0.32em] text-white/70 sm:inline">
-                Creative studio
-              </span>
-              <span className="hidden h-4 w-px bg-white/25 md:block" aria-hidden="true" />
+            <a href="/" className="flex items-center" aria-label="ORRA, creative studio">
+              <Logo />
             </a>
 
             <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
@@ -169,8 +162,8 @@ function MobileMenu({
       transition={{ duration: reduce ? 0 : 0.35, ease }}
     >
       <div className="flex items-center justify-between">
-        <a href="/" onClick={onClose} className="text-[22px] font-medium tracking-[-0.05em]">
-          <span className="text-accent">/</span>nk
+        <a href="/" onClick={onClose} aria-label="ORRA, creative studio">
+          <Logo markClassName="h-8 w-8" />
         </a>
         <button
           type="button"

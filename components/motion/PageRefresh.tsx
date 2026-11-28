@@ -1,5 +1,6 @@
 "use client";
 
+import { Logo } from "@/components/brand/Logo";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
@@ -8,17 +9,24 @@ const ease = [0.76, 0, 0.24, 1] as const;
 export function PageRefresh() {
   const reduce = useReducedMotion();
   const [show, setShow] = useState(true);
+  const armed = useRef(false);
+  if (!armed.current && typeof document !== "undefined") {
+    armed.current = true;
+    document.documentElement.dataset.refresh = "1";
+  }
   const barRef = useRef<HTMLSpanElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (reduce === null) return;
+    const root = document.documentElement;
     if (reduce) {
+      delete root.dataset.refresh;
+      window.dispatchEvent(new Event("orra:refresh-done"));
       setShow(false);
       return;
     }
 
-    const root = document.documentElement;
     root.style.overflow = "hidden";
 
     let frame = 0;
@@ -27,6 +35,11 @@ export function PageRefresh() {
     const start = performance.now();
     const duration = 1100;
     const exitMs = 850;
+
+    const finish = () => {
+      delete root.dataset.refresh;
+      window.dispatchEvent(new Event("orra:refresh-done"));
+    };
 
     const unlock = () => {
       root.style.overflow = "";
@@ -40,7 +53,12 @@ export function PageRefresh() {
         countRef.current.textContent = String(Math.round(eased * 100)).padStart(3, "0");
       }
       if (t < 1) frame = requestAnimationFrame(tick);
-      else hideTimer = window.setTimeout(() => setShow(false), 140);
+      else {
+        hideTimer = window.setTimeout(() => {
+          finish();
+          setShow(false);
+        }, 140);
+      }
     };
 
     frame = requestAnimationFrame(tick);
@@ -63,18 +81,11 @@ export function PageRefresh() {
           initial={false}
           exit={{ y: "-100%" }}
           transition={{ duration: 0.85, ease }}
-          onExitComplete={() => {
-            document.documentElement.style.overflow = "";
-          }}
           aria-hidden="true"
         >
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#00f5a0]/12 blur-3xl" />
           <div className="relative flex flex-col items-center">
-            <p className="text-[10px] uppercase tracking-[0.42em] text-white/45">ORRA</p>
-            <p className="mt-3 text-[64px] font-medium leading-none tracking-[-0.06em] sm:text-[84px]">
-              <span className="text-accent">/</span>
-              <span className="text-white">nk</span>
-            </p>
+            <Logo stacked markClassName="h-28 w-28 sm:h-36 sm:w-36" />
             <div className="mt-8 h-px w-36 overflow-hidden bg-white/15">
               <span ref={barRef} className="block h-px origin-left scale-x-0 bg-accent" />
             </div>

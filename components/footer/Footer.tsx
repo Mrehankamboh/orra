@@ -1,3 +1,4 @@
+import { Logo } from "@/components/brand/Logo";
 import { BackToTop } from "@/components/footer/BackToTop";
 import { Newsletter } from "@/components/footer/Newsletter";
 import { nav, socials, studio } from "@/lib/site";
@@ -38,8 +39,8 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3 md:border-l md:border-white/10 md:pl-8">
-            <a href="/" className="text-[22px] font-semibold tracking-[-0.04em]">
-              <span className="text-accent">//</span> nk
+            <a href="/" aria-label="ORRA, creative studio">
+              <Logo markClassName="h-8 w-8" />
             </a>
             <p className="mt-3 max-w-[200px] text-sm leading-relaxed text-white/55">{studio.blurb}</p>
             <ul className="mt-5 flex gap-2">
