@@ -3,8 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Logo } from "@/components/brand/Logo";
+import { LiquidNav } from "@/components/nav/LiquidNav";
 import { HoverButton } from "@/components/ui/HoverButton";
-import { heroNav } from "@/lib/hero-nav";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -94,20 +94,7 @@ export function Hero() {
           <Logo />
         </a>
 
-        <nav aria-label="Hero" className="absolute left-1/2 hidden -translate-x-1/2 md:block">
-          <ul className="flex items-center gap-8 xl:gap-10">
-            {heroNav.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className="text-[14px] text-white/80 transition-colors duration-300 hover:text-white"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <LiquidNav label="Hero" />
 
         <div className="flex items-center gap-3">
           <span className="hidden sm:inline-flex">

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
+import { LiquidNav } from "@/components/nav/LiquidNav";
 import { HoverButton } from "@/components/ui/HoverButton";
 import { ease } from "@/lib/motion";
 import { heroNav } from "@/lib/hero-nav";
